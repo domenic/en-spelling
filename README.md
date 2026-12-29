@@ -63,10 +63,6 @@ toUS("Grey is my favourite colour. Earl Grey is my favourite tea.", {
 
 Exception matching is done by exact string match on word boundaries, so e.g., `"Earl\nGrey"` or `"Earl Greyish"` would still be converted by the above call.
 
-## Spelling data
-
-The [spelling dictionary](lib/spellings.json) is maintained by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to edit the dictionary.
-
 ## Comparison with other packages
 
 I'm aware of three other npm packages in this space:

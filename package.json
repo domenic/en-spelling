@@ -1,13 +1,15 @@
 {
   "name": "en-spelling",
-  "version": "0.1.0",
-  "description": "Convert American and British English spelling in plain text",
+  "version": "1.0.0-pre",
+  "description": "Convert between American and British English spelling in plain text",
   "keywords": [
     "American",
     "British",
     "English",
     "en-GB",
     "en-US",
+    "l10n",
+    "localisation",
     "localization",
     "spelling"
   ],
@@ -15,7 +17,7 @@
   "author": "Domenic Denicola <d@domenic.me> (https://domenic.me/)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/miwakeapp/en-spelling.git"
+    "url": "git+https://github.com/domenic/en-spelling.git"
   },
   "files": [
     "lib/",
