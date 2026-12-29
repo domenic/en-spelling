@@ -19,12 +19,9 @@ jobs:
       fail-fast: false
       matrix:
         node-version:
-          # Explicitly test minimum Node.js versions. Keep in sync with package.json.
-          - 22.18.0
-          - 22
-          - 24.0.0
-          - lts/*
+          # Explicitly test the minimum Node.js version. Keep in sync with package.json.
           - 26.0.0
+          - lts/*
           - latest
     steps:
       - name: Check out repository

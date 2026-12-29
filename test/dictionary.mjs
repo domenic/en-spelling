@@ -21,9 +21,10 @@ function checkPairs(convert, pairs) {
 }
 
 test("every US conversion is unambiguous and idempotent", () => {
-  checkPairs(toUS, [...spellings.both, ...spellings.toUS]);
+  checkPairs(toUS, Iterator.concat(spellings.both, spellings.toUS));
 });
 
 test("every GB conversion is unambiguous and idempotent", () => {
-  checkPairs(toGB, [...spellings.both.map(([gb, us]) => [us, gb]), ...spellings.toGB]);
+  const reversed = spellings.both.values().map(([gb, us]) => [us, gb]);
+  checkPairs(toGB, Iterator.concat(reversed, spellings.toGB));
 });
