@@ -66,3 +66,38 @@ Exception matching is done by exact string match on word boundaries, so e.g., `"
 ## Spelling data
 
 The [spelling dictionary](lib/spellings.json) is maintained by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to edit the dictionary.
+
+## Comparison with other packages
+
+I'm aware of three other npm packages in this space:
+
+- [`american-british-english-translator`](https://github.com/hyperreality/American-British-English-Translator) identifies spelling differences, but also differences in vocabulary and meaning (e.g., "pants"). It reports these differences instead of returning converted text.
+- [`translate-american-british-english`](https://github.com/arumi-s/translate-american-british-english) uses a modified version of the above package's spelling dictionary. It's the closest equivalent to `en-spelling`, but has a considerably smaller dictionary and some unfortunate conversions.
+- [`@americanize/british-american-spellings`](https://github.com/iclanton/americanize) has a fairly comprehensive dictionary, and is particularly well suited to working with programming language identifiers. It provides individual word lookups and reports matches within text.
+
+Here are some examples of where the conversion packages differ. For brevity, I'll call the latter two packages "translate" and "americanize".
+
+I've italicized the results I'd want in each case, except for `favouriteColour`, where either behavior could be useful.
+
+| Target | Input                       | en-spelling                   | translate                   | americanize                  |
+| ------ | --------------------------- | ----------------------------- | --------------------------- | ---------------------------- |
+| US     | traveller’s cheque          | _traveler’s check_            | traveler’s cheque           | _traveler’s check_           |
+| US     | two snowploughs             | _two snowplows_               | two snowplow                | _two snowplows_              |
+| US     | discolouration              | _discoloration_               | discolouration              | discolouration               |
+| US     | a tonne of coal             | _a tonne of coal_             | a ton of coal               | _a tonne of coal_            |
+| US     | Mum’s the word.             | _Mum’s the word._             | _Mum’s the word._           | Mom’s the word.              |
+| US     | two analyses                | _two analyses_                | two analyzes                | two analyzes                 |
+| US     | She analyses data.          | She analyses data.            | _She analyzes data._        | _She analyzes data._         |
+| US     | spelt flour                 | _spelt flour_                 | _spelt flour_               | spelled flour                |
+| US     | He spelt his name.          | He spelt his name.            | He spelt his name.          | _He spelled his name._       |
+| US     | `favouriteColour`           | `favouriteColour`             | `favouriteColour`           | `favoriteColor`              |
+| GB     | Check the color.            | _Check the colour._           | _Check the colour._         | Cheque the colour.           |
+| GB     | I never tire of that story. | _I never tire of that story._ | I never tyre of that story. | I never tyre of that storey. |
+| GB     | a flat tire                 | a flat tire                   | _a flat tyre_               | _a flat tyre_                |
+| GB     | a computer program          | _a computer program_          | a computer programme        | _a computer program_         |
+| GB     | a parking meter             | _a parking meter_             | a parking metre             | a parking metre              |
+| GB     | a meter of fabric           | a meter of fabric             | _a metre of fabric_         | _a metre of fabric_          |
+
+As you can see, `en-spelling` errs on the side of leaving ambiguous words alone.
+
+Compared against `translate-american-british-english` v1.0.2 and `@americanize/british-american-spellings` v0.2.0.
