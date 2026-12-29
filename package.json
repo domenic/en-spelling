@@ -1,6 +1,6 @@
 {
   "name": "en-spelling",
-  "version": "1.0.0-pre",
+  "version": "1.0.0",
   "description": "Convert between American and British English spelling in plain text",
   "keywords": [
     "American",
