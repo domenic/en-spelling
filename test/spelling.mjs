@@ -36,8 +36,18 @@ test("recognizes inflections, compounds and both common British -ise and -ize fo
 test("preserves capitalization, including changes in word length", () => {
   assert.equal(toUS("Colour COLOUR colour CoLOUr"), "Color COLOR color CoLOr");
   assert.equal(toGB("CoLOr orgAniZed snowPloW"), "CoLOUr orgAniSed snowPloUGH");
-  assert.equal(toGB("Estrogen ESTROGEN"), "Oestrogen OESTROGEN");
-  assert.equal(toUS("Oestrogen OESTROGEN"), "Estrogen ESTROGEN");
+  assert.equal(toGB("Estrogen ESTROGEN EstroGEN"), "Oestrogen OESTROGEN OEstroGEN");
+  assert.equal(toUS("Oestrogen OESTROGEN OEstroGEN"), "Estrogen ESTROGEN EstroGEN");
+});
+
+test("mixed case stays in place when letters swap", () => {
+  assert.equal(toGB("centEr centeR"), "centRe centrE");
+  assert.equal(toUS("centRe centrE"), "centEr centeR");
+});
+
+test("mixed case follows multiple spelling changes in one word", () => {
+  assert.equal(toGB("coloRiZe maneuVering"), "colouRiSe manoeuVring");
+  assert.equal(toUS("colouRiSe manoeuVring storEys"), "coloRiZe maneuVEring storIes");
 });
 
 test("lowercaseOnly skips words containing uppercase letters in either direction", () => {

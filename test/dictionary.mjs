@@ -20,6 +20,16 @@ function checkPairs(convert, pairs) {
   }
 }
 
+test("each spelling list is sorted by its first column", () => {
+  for (const [name, pairs] of Object.entries(spellings)) {
+    for (let i = 1; i < pairs.length; ++i) {
+      const previous = pairs[i - 1][0];
+      const current = pairs[i][0];
+      assert.ok(previous < current, `${name}: ${previous} precedes ${current}`);
+    }
+  }
+});
+
 test("every US conversion is unambiguous and idempotent", () => {
   checkPairs(toUS, Iterator.concat(spellings.both, spellings.toUS));
 });
