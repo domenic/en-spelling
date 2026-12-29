@@ -1,0 +1,4 @@
+{
+  "sortImports": true,
+  "ignorePatterns": ["lib/spellings.json", "NOTICE.md", ".local/"]
+}
